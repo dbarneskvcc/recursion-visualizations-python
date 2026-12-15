@@ -1,0 +1,50 @@
+/* Fit the whole visualization on one screen (projectors as small as 1024x768).
+   Layout: code and call stack on the left; the array/picture and call tree on the right.
+   fit.js scales each panel's content to fill its box. */
+html, body { height: 100%; overflow: hidden; }
+body { margin: 0; padding: 4px 10px 6px !important; display: flex; flex-direction: column; }
+body > h1 {
+  flex: none; margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 4px 12px; font-size: clamp(1.1rem, 3.6vh, 2.2rem);
+}
+body > h1 .button-span { float: none; }
+body > h1 .btn { font-size: clamp(0.75rem, 2vh, 1rem); padding: 0.2em 0.6em; }
+.flex-container {
+  flex: 1; min-height: 0; display: grid !important; gap: 6px 14px;
+  grid-template-columns: var(--code-width, 40%) 1fr !important;
+  grid-template-rows: repeat(6, 1fr) !important;
+}
+.flex-container > div { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.flex-container > div > h2 { flex: none; margin: 0 0 2px; font-size: clamp(0.95rem, 2.8vh, 1.6rem); }
+/* Left: code (top 2/3) and call stack. Right: array/picture (top half) and call tree. */
+.code-div { grid-column: 1 !important; grid-row: 1 / 5 !important; }
+.stack-div, .memory-div { grid-column: 1 !important; grid-row: 5 / 7 !important; }
+.array-div, .visualization-div, .output-div { grid-column: 2 !important; grid-row: 1 / 4 !important; }
+.tree-div { grid-column: 2 !important; grid-row: 4 / 7 !important; }
+/* Merge (two panels): code and array side by side. */
+.flex-container.panels-2 { grid-template-columns: 55% 1fr !important; }
+.panels-2 .code-div { grid-row: 1 / 7 !important; }
+.panels-2 .array-div { grid-row: 1 / 7 !important; }
+/* Memory (three panels): code, a narrow output column, then the memory diagram. */
+.flex-container.panels-3 { grid-template-columns: 40% 12% 1fr !important; }
+.panels-3 .code-div { grid-row: 1 / 7 !important; }
+.panels-3 .output-div { grid-column: 2 !important; grid-row: 1 / 7 !important; }
+.panels-3 .memory-div { grid-column: 3 !important; grid-row: 1 / 7 !important; }
+.flex-container.panels-3.has-focus > div.focused { grid-column: 2 / 4 !important; }
+.flex-container.panels-3.has-focus > div.code-div.focused { grid-column: 1 / 4 !important; }
+.fit-box { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+.fit-content { position: absolute; left: 0; top: 0; width: max-content; transform-origin: 0 0; }
+.fit-content pre { margin: 0; }
+.fit-content .tree-canvas, .fit-content .visualization-canvas { margin: 0 !important; }
+.fit-content .call-stack-grid-container { width: max-content !important; min-width: 320px; padding: 0 1rem; }
+.fit-content .call-stack-item { line-height: 37px; white-space: nowrap; }
+
+/* Click a panel heading to zoom that panel; click again or press Esc to go back. */
+.flex-container > div > h2 { cursor: zoom-in; user-select: none; }
+.flex-container > div > h2::after { content: " \2922"; font-size: 0.6em; color: #8a8f94; vertical-align: middle; }
+.flex-container.has-focus > div:not(.focused):not(.code-div) { display: none !important; }
+.flex-container.has-focus > div.focused { grid-column: 2 !important; grid-row: 1 / 7 !important; }
+.flex-container.has-focus > div.focused > h2 { cursor: zoom-out; }
+.flex-container.has-focus > div.code-div.focused { grid-column: 1 / 3 !important; }
+.flex-container.has-focus.code-focused > div:not(.code-div) { display: none !important; }
+.canvas-crop { position: relative; overflow: hidden; }
