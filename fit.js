@@ -48,6 +48,65 @@
     canvas.style.position = 'absolute'; canvas.style.left = -minX + 'px'; canvas.style.top = -minY + 'px';
   }
 
+  // Syntax highlighting for the code panel (Python or C#). It only splits plain text into
+  // coloured spans; the existing spans that the step highlighting uses are left in place.
+  var KEYWORDS = {
+    python: 'and as assert async await break class continue def del elif else except False finally for from global if import in is lambda None nonlocal not or pass raise return True try while with yield',
+    csharp: 'abstract as base bool break case catch char class const continue decimal default do double else enum false finally float for foreach if in int interface internal is long namespace new null object out override private protected public readonly ref return sealed static string struct switch this throw true try using var virtual void while'
+  };
+  var BUILTINS = {
+    python: 'print len range int str float list dict set tuple hash super isinstance self',
+    csharp: 'Console Math String'
+  };
+  var TOKEN = {
+    python: /(#.*)|([rRbBfF]{0,2}"(?:[^"\\\n]|\\.)*"|[rRbBfF]{0,2}'(?:[^'\\\n]|\\.)*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g,
+    csharp: /(\/\/.*|\/\*[\s\S]*?\*\/)|(\$?@?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)')|(\b\d+(?:\.\d+)?[fFdDmM]?\b)|([A-Za-z_]\w*)/g
+  };
+
+  function toSet(words) {
+    var set = {};
+    words.split(' ').forEach(function (w) { set[w] = true; });
+    return set;
+  }
+
+  function highlight(pre) {
+    var lang = /\bdef \w+\(/.test(pre.textContent) ? 'python' : 'csharp';
+    var keywords = toSet(KEYWORDS[lang]), builtins = toSet(BUILTINS[lang]), re = TOKEN[lang];
+    var walker = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT), nodes = [], node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    nodes.forEach(function (textNode) {
+      var text = textNode.data, frag = document.createDocumentFragment(), last = 0, m, prevWord = '';
+      function add(str, cls) {
+        if (!str) return;
+        if (!cls) { frag.appendChild(document.createTextNode(str)); return; }
+        var span = document.createElement('span');
+        span.className = 'tok-' + cls; span.textContent = str; frag.appendChild(span);
+      }
+      re.lastIndex = 0;
+      while ((m = re.exec(text))) {
+        add(text.slice(last, m.index));
+        var cls = null;
+        if (m[1]) cls = 'comment';
+        else if (m[2]) cls = 'string';
+        else if (m[3]) cls = 'number';
+        else {
+          var w = m[4], next = text.slice(re.lastIndex).match(/^\s*(\S)/);
+          if (keywords[w]) cls = 'keyword';
+          else if (prevWord === 'def' || prevWord === 'class') cls = 'function';
+          else if (builtins[w]) cls = 'builtin';
+          else if (next && next[1] === '(') cls = 'function';
+          else if (lang === 'csharp' && /^[A-Z]/.test(w) && text[m.index - 1] !== '.') cls = 'type';
+          prevWord = w;
+        }
+        add(m[0], cls);
+        last = re.lastIndex;
+      }
+      if (last === 0) return;
+      add(text.slice(last));
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+  }
+
   function wrap(panel) {
     var box = document.createElement('div'), content = document.createElement('div');
     box.className = 'fit-box'; content.className = 'fit-content';
@@ -76,6 +135,7 @@
     if (!container) return;
     container.classList.add('panels-' + container.children.length);
     document.querySelectorAll('.code-div pre, .output-div pre').forEach(dedent);
+    document.querySelectorAll('.code-div pre').forEach(highlight);
     cropTree();
     Array.prototype.forEach.call(container.children, function (p) { contents.push(wrap(p)); });
     fit();
