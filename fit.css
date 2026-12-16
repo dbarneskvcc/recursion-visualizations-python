@@ -34,7 +34,7 @@ body > h1 .btn { font-size: clamp(0.75rem, 2vh, 1rem); padding: 0.2em 0.6em; }
 .flex-container.panels-3.has-focus > div.code-div.focused { grid-column: 1 / 4 !important; }
 .fit-box { flex: 1; min-height: 0; position: relative; overflow: hidden; }
 .fit-content { position: absolute; left: 0; top: 0; width: max-content; transform-origin: 0 0; }
-.fit-content pre { margin: 0; }
+.fit-content pre { margin: 0; padding: 3px; } /* room for the dark-mode highlight outline */
 /* The memory diagram's code thumbnail: a centred block with left-aligned lines. */
 .fit-content .text-item pre { display: inline-block; text-align: left !important; overflow: hidden; margin-bottom: 0.5rem; }
 .fit-content .tree-canvas, .fit-content .visualization-canvas { margin: 0 !important; }
