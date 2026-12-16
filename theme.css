@@ -1,7 +1,8 @@
 /* Page mode (light/dark) and code colour themes. theme.js sets data-bs-theme and
    data-code-theme on <html> and adds the Theme menu. Each page still works without this file. */
 
-/* Code colour themes. "Classroom" is high contrast for projectors; the default. */
+/* Code colour themes. "Classroom" is high contrast for projectors; the default.
+   The page follows the browser's light/dark setting until someone picks one. */
 :root {
   --code-text: #1f2328; --code-keyword: #a0129b; --code-function: #0550ae; --code-builtin: #0550ae;
   --code-type: #8a4600; --code-string: #116329; --code-number: #c2410c; --code-comment: #57606a;

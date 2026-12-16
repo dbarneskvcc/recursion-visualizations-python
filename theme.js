@@ -16,7 +16,7 @@
     try { localStorage.setItem(key, value); } catch (e) { /* storage blocked: still applies now */ }
   }
 
-  var mode = load('viz-mode', MODES, 'light');
+  var mode = load('viz-mode', MODES, 'auto');
   var theme = load('viz-code-theme', THEMES, 'classroom');
 
   function apply() {
