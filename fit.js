@@ -125,7 +125,8 @@
       var box = c.parentNode;
       if (!c.naturalSize) {
         c.style.transform = 'none';
-        c.naturalSize = [c.scrollWidth, c.scrollHeight];
+        // +2px so a border on the very edge isn't rounded away when scaled.
+        c.naturalSize = [c.scrollWidth + 2, c.scrollHeight + 2];
       }
       var w = c.naturalSize[0], h = c.naturalSize[1];
       if (!w || !h) return;

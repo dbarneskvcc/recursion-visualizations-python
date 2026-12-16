@@ -43,7 +43,7 @@
     .memory-grid-container {
       display: grid;
       grid-template-columns: 100%;
-      grid-template-rows: 40px 80px 80px 80px 40px 40px 40px 40px 40px 40px 40px 480px;
+      grid-template-rows: 40px repeat(3, minmax(104px, auto)) 40px 16px repeat(2, minmax(64px, auto)) 40px 40px 40px auto;
       width: 70%;
       border: 1px solid var(--bs-emphasis-color);
       margin-left: auto;
@@ -58,12 +58,13 @@
 
     .stack-item,
     .heap-item {
-      font-size: 14px;
+      font-size: 20px;
+      line-height: 1.5;
       border: 1px dotted var(--bs-emphasis-color);
     }
 
     .method-name {
-      font-size: 16px;
+      font-size: 22px;
       font-weight: 900;
     }
     /* Speed buttons: the selected speed is darker; the label is not clickable. */
@@ -232,34 +233,13 @@
         <div class="memory-item section-item" style="grid-row: 10; grid-column: 1;">Data</div>
         <div class="memory-item section-item" style="grid-row: 11; grid-column: 1;">Text</div>
         <div class="memory-item text-item" style="grid-row: 12; grid-column: 1;">
-          <pre style="font-size: 8pt; text-align: left;">
+          <pre style="font-size: 11pt; text-align: left;">
               def main(*args):
                   number = 12;
                   my_emp = new Employee();
                   my_emp.name = "Ben";
                   show("main", number, my_emp)
-                  do_stuff(number, my_emp)
-                  show("main", number, my_emp)
-                  my_emp = Employee()
-                  my_emp.name = "Fred"
-                  show("main", number, my_emp)
-
-              def do_stuff(num, emp):
-                  show("do_stuff", num, emp)
-                  num = 24
-                  emp.name = "Joe"
-                  show("do_stuff", num, emp)
-
-              def show(method, num, emp):
-                  print(method)
-                  print(num)
-                  print(hash(emp))
-                  print(emp.name)
-                  print()
-
-              # Prevent running on import.
-              if __name__ == "__main__":
-                  run(*sys.argv[1:])
+                  ...
             </pre>
         </div>
       </div>
