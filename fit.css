@@ -35,11 +35,12 @@ body > h1 .btn { font-size: clamp(0.75rem, 2vh, 1rem); padding: 0.2em 0.6em; }
 .fit-box { flex: 1; min-height: 0; position: relative; overflow: hidden; }
 .fit-content { position: absolute; left: 0; top: 0; width: max-content; transform-origin: 0 0; }
 .fit-content pre { margin: 0; }
-.fit-content .text-item pre { overflow: hidden; } /* the memory diagram's code thumbnail is clipped on purpose */
+/* The memory diagram's code thumbnail: a centred block with left-aligned lines. */
+.fit-content .text-item pre { display: inline-block; text-align: left !important; overflow: hidden; margin-bottom: 0.5rem; }
 .fit-content .tree-canvas, .fit-content .visualization-canvas { margin: 0 !important; }
 .fit-content .call-stack-grid-container { width: max-content !important; min-width: 320px; padding: 0 1rem; }
 .fit-content .call-stack-item { line-height: 37px; white-space: nowrap; }
-.fit-content .memory-grid-container { width: max-content !important; min-width: 320px; }
+.fit-content .memory-grid-container { width: max-content !important; min-width: 560px; }
 .fit-content .memory-item { padding: 0 0.75rem; }
 
 /* Click a panel heading to zoom that panel; click again or press Esc to go back. */

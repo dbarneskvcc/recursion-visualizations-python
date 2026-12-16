@@ -142,12 +142,14 @@
     var container = document.querySelector('.flex-container');
     if (!container) return;
     container.classList.add('panels-' + container.children.length);
-    document.querySelectorAll('.code-div pre, .output-div pre').forEach(dedent);
+    document.querySelectorAll('.code-div pre, .output-div pre, .text-item pre').forEach(dedent);
     document.querySelectorAll('.code-div pre').forEach(highlight);
     cropTree();
     Array.prototype.forEach.call(container.children, function (p) { contents.push(wrap(p)); });
     fit();
     window.addEventListener('resize', fit);
+    // Fit again once everything has loaded: the Theme button and fonts can change the header height.
+    window.addEventListener('load', fit);
 
     // Zoom a panel by clicking its heading.
     function unfocus() {
