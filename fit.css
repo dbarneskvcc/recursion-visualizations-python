@@ -35,6 +35,7 @@ body > h1 .btn { font-size: clamp(0.75rem, 2vh, 1rem); padding: 0.2em 0.6em; }
 .fit-box { flex: 1; min-height: 0; position: relative; overflow: hidden; }
 .fit-content { position: absolute; left: 0; top: 0; width: max-content; transform-origin: 0 0; }
 .fit-content pre { margin: 0; }
+.fit-content .text-item pre { overflow: hidden; } /* the memory diagram's code thumbnail is clipped on purpose */
 .fit-content .tree-canvas, .fit-content .visualization-canvas { margin: 0 !important; }
 .fit-content .call-stack-grid-container { width: max-content !important; min-width: 320px; padding: 0 1rem; }
 .fit-content .call-stack-item { line-height: 37px; white-space: nowrap; }
@@ -48,13 +49,3 @@ body > h1 .btn { font-size: clamp(0.75rem, 2vh, 1rem); padding: 0.2em 0.6em; }
 .flex-container.has-focus > div.code-div.focused { grid-column: 1 / 3 !important; }
 .flex-container.has-focus.code-focused > div:not(.code-div) { display: none !important; }
 .canvas-crop { position: relative; overflow: hidden; }
-
-/* Syntax highlighting (fit.js). Dark, saturated colours so they survive a projector. */
-.code-div pre { color: #1f2328; }
-.tok-keyword { color: #a0129b; font-weight: 600; }
-.tok-function { color: #0550ae; }
-.tok-builtin { color: #0550ae; font-weight: 600; }
-.tok-type { color: #8a4600; }
-.tok-string { color: #116329; }
-.tok-number { color: #c2410c; }
-.tok-comment { color: #57606a; font-style: italic; }

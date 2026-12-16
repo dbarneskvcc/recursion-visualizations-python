@@ -125,7 +125,7 @@
       if (!w || !h) return;
       var s = Math.min(box.clientWidth / w, box.clientHeight / h, MAX_SCALE);
       // Code stays on the left; everything else is centred.
-      var left = box.parentNode.classList.contains('code-div') ? 0 : Math.max(0, (box.clientWidth - w * s) / 2);
+      var left = box.parentNode.classList.contains('code-div') ? 0 : Math.max(0, Math.round((box.clientWidth - w * s) / 2));
       c.style.transform = 'translate(' + left + 'px, 0) scale(' + s + ')';
     });
   }

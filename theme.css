@@ -1,0 +1,60 @@
+/* Page mode (light/dark) and code colour themes. theme.js sets data-bs-theme and
+   data-code-theme on <html> and adds the Theme menu. Each page still works without this file. */
+
+/* Code colour themes. "Classroom" is high contrast for projectors; the default. */
+:root {
+  --code-text: #1f2328; --code-keyword: #a0129b; --code-function: #0550ae; --code-builtin: #0550ae;
+  --code-type: #8a4600; --code-string: #116329; --code-number: #c2410c; --code-comment: #57606a;
+  --code-type-style: normal;
+}
+[data-bs-theme="dark"] {
+  --code-text: #e6edf3; --code-keyword: #f0a1ff; --code-function: #79c0ff; --code-builtin: #79c0ff;
+  --code-type: #e3b341; --code-string: #7ee787; --code-number: #ff9e64; --code-comment: #a3acb7;
+}
+[data-code-theme="solarized"] {
+  --code-text: #657b83; --code-keyword: #859900; --code-function: #268bd2; --code-builtin: #268bd2;
+  --code-type: #b58900; --code-string: #2aa198; --code-number: #d33682; --code-comment: #93a1a1;
+}
+[data-code-theme="solarized"][data-bs-theme="dark"] { --code-text: #839496; --code-comment: #586e75; }
+/* Monokai has no official light version; this follows Monokai Pro's light colours. */
+[data-code-theme="monokai"] {
+  --code-text: #29242a; --code-keyword: #e14775; --code-function: #269d69; --code-builtin: #1c8ca8;
+  --code-type: #1c8ca8; --code-string: #cc7a0a; --code-number: #7058be; --code-comment: #a59fa0;
+  --code-type-style: italic;
+}
+[data-code-theme="monokai"][data-bs-theme="dark"] {
+  --code-text: #f8f8f2; --code-keyword: #f92672; --code-function: #a6e22e; --code-builtin: #66d9ef;
+  --code-type: #66d9ef; --code-string: #e6db74; --code-number: #ae81ff; --code-comment: #75715e;
+}
+
+.code-div pre { color: var(--code-text); }
+.tok-keyword { color: var(--code-keyword); font-weight: 600; }
+.tok-function { color: var(--code-function); }
+.tok-builtin { color: var(--code-builtin); font-weight: 600; }
+.tok-type { color: var(--code-type); font-style: var(--code-type-style); }
+.tok-string { color: var(--code-string); }
+.tok-number { color: var(--code-number); }
+.tok-comment { color: var(--code-comment); font-style: italic; }
+
+/* The current step. Bright yellow would wash out light text in dark mode, so dark mode uses
+   a dim gold background with a bright gold outline. */
+[data-bs-theme="dark"] .highlight { background-color: #3d3a14 !important; outline: 2px solid #e3b341; }
+
+/* The canvases (call tree, Tower of Hanoi) draw in black; invert them for dark mode. The
+   hue-rotate keeps red red and the disc colours close to their light-mode colours. */
+[data-bs-theme="dark"] .visualization-canvas { filter: invert(1) hue-rotate(180deg) saturate(1.6); }
+[data-bs-theme="dark"] #tree_canvas { filter: invert(1) hue-rotate(180deg) saturate(3); }
+
+
+/* Theme menu */
+.viz-theme-menu { position: relative; display: inline-block; vertical-align: middle; }
+.viz-theme-menu > summary { list-style: none; }
+.viz-theme-menu > summary::-webkit-details-marker { display: none; }
+.viz-theme-panel {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 1000; width: 15rem;
+  font-size: 1rem; font-weight: normal; line-height: 1.5; text-align: left;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.25);
+}
+.viz-theme-panel label { display: block; margin: 0 0 0.6rem; }
+.viz-theme-panel label:last-child { margin-bottom: 0; }
+.viz-theme-floating { position: fixed; top: 0.75rem; right: 1rem; z-index: 1000; }
