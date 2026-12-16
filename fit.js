@@ -117,11 +117,17 @@
     return content;
   }
 
+  // Each panel's natural size is measured once, before the page script runs and hides
+  // anything, so a panel keeps the same scale whichever step is showing.
   var contents = [];
   function fit() {
     contents.forEach(function (c) {
-      c.style.transform = 'none';
-      var box = c.parentNode, w = c.scrollWidth, h = c.scrollHeight;
+      var box = c.parentNode;
+      if (!c.naturalSize) {
+        c.style.transform = 'none';
+        c.naturalSize = [c.scrollWidth, c.scrollHeight];
+      }
+      var w = c.naturalSize[0], h = c.naturalSize[1];
       if (!w || !h) return;
       var s = Math.min(box.clientWidth / w, box.clientHeight / h, MAX_SCALE);
       // Code stays on the left; everything else is centred.
@@ -130,7 +136,8 @@
     });
   }
 
-  window.addEventListener('load', function () {
+  // fit.js loads in <head>, so this runs before the page's own DOMContentLoaded setup.
+  document.addEventListener('DOMContentLoaded', function () {
     var container = document.querySelector('.flex-container');
     if (!container) return;
     container.classList.add('panels-' + container.children.length);

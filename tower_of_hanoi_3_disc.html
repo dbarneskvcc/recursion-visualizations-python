@@ -6,8 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
     integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-  <script src="https://code.jquery.com/jquery-3.5.1.min.js"
-    integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script>
   <style>
     body {
       padding: 5px 10px;
@@ -175,7 +173,13 @@
   </div>
 
   <script>
-    $(document).ready(function () {
+    document.addEventListener('DOMContentLoaded', function () {
+      // Small helpers. Like jQuery, they quietly skip an id the page doesn't have.
+      var byId = function (id) { return document.getElementById(id); };
+      var show = function (id) { var el = byId(id); if (el) el.style.display = ''; };
+      var hide = function (id) { var el = byId(id); if (el) el.style.display = 'none'; };
+      var setHtml = function (id, html) { var el = byId(id); if (el && html !== undefined) el.innerHTML = html; };
+
 
       var tree_canvas, tree_ctx, play_timeouts;
       var visualization_canvas, visualization_ctx;
@@ -530,20 +534,20 @@
         code_step = (code_step === 'move_right_return') ? 'move_right' : code_step;
         code_step = (code_step === 'move_disc_return') ? 'move_disc' : code_step;
 
-        $('#' + code_step).addClass('highlight');
+        byId(code_step)?.classList.add('highlight');
 
         // Draw call stack boxes
         var call_stack_number = 10;
         var call_stack_div = get_call_stack_div(call_stack_number--, 'Main');
-        $('#call_stack_grid_container').append(call_stack_div);
+        byId('call_stack_grid_container')?.insertAdjacentHTML('beforeend', call_stack_div);
         call_stack_div = get_call_stack_div(call_stack_number--, 'Solve(3)');
-        $('#call_stack_grid_container').append(call_stack_div);
+        byId('call_stack_grid_container')?.insertAdjacentHTML('beforeend', call_stack_div);
         //console.log(red_text_step_stack);
         for (var i = 0; i < red_text_step_stack.length; i++) {
           // Add stack div to call stack grid.
           var step = tree_code[red_text_step_stack[i]];
           call_stack_div = get_call_stack_div(call_stack_number--, step.tree_code);
-          $('#call_stack_grid_container').append(call_stack_div);
+          byId('call_stack_grid_container')?.insertAdjacentHTML('beforeend', call_stack_div);
         }
 
         // Draw call tree based on above collected tree data.
@@ -638,20 +642,9 @@
         // clear all things on screen
         //console.log('Clear Everything');
 
-        $('#solve').removeClass('highlight');
-        $('#move_disc').removeClass('highlight');
-        $('#move_disc_declaration').removeClass('highlight');
-        $('#base_case').removeClass('highlight');
-        $('#print_line').removeClass('highlight');
-        $('#base_case_return').removeClass('highlight');
-        $('#move_left').removeClass('highlight');
-        //$('#move_left_return').removeClass('highlight');
-        $('#move_base').removeClass('highlight');
-        //$('#move_base_return').removeClass('highlight');
-        $('#move_right').removeClass('highlight');
-        //$('#move_right_return').removeClass('highlight');
+        document.querySelectorAll('.highlight').forEach(function (el) { el.classList.remove('highlight'); });
 
-        $('#call_stack_grid_container').html('');
+        setHtml('call_stack_grid_container', '');
 
         visualization_ctx.clearRect(0, 0, visualization_canvas.width, visualization_canvas.height);
         tree_ctx.clearRect(0, 0, tree_canvas.width, tree_canvas.height);
@@ -659,23 +652,23 @@
         draw_pegs();
       };
 
-      $('#play_button').click(function () {
+      byId('play_button').addEventListener('click', function () {
         // Time for each step
         var step_time = 2000;
         var speed = 1;
-        var speed_radios = $("[name='speed']");
+        var speed_radios = document.querySelectorAll("[name='speed']");
         for (var i = 0, len = speed_radios.length; i < len; i++) {
           if (speed_radios[i].checked) {
-            speed = $(speed_radios[i]).val();
+            speed = speed_radios[i].value;
           }
         }
         step_time = (step_time / speed);
         // Disable play button
-        $('#play_button').hide();
-        $('#pause_button').show();
-        $('#reset_button').prop('disabled', true);
-        $('#forward_button').prop('disabled', true);
-        $('#backward_button').prop('disabled', true);
+        hide('play_button');
+        show('pause_button');
+        byId('reset_button').disabled = true;
+        byId('forward_button').disabled = true;
+        byId('backward_button').disabled = true;
 
         // Reinitialize play_timeouts array
         play_timeouts = [];
@@ -702,34 +695,34 @@
         var button_timeout = (step_time * code_steps.length) - offset;
         timeout_id = setTimeout(function () {
           //$('#play_button').prop('disabled', false);
-          $('#pause_button').hide();
-          $('#play_button').show();
-          $('#reset_button').prop('disabled', false);
-          $('#forward_button').prop('disabled', false);
-          $('#backward_button').prop('disabled', false);
+          hide('pause_button');
+          show('play_button');
+          byId('reset_button').disabled = false;
+          byId('forward_button').disabled = false;
+          byId('backward_button').disabled = false;
         }, button_timeout);
         play_timeouts.push(timeout_id);
       });
 
-      $('#pause_button').click(function () {
+      byId('pause_button').addEventListener('click', function () {
         for (i = 0; i < play_timeouts.length; i++) {
           clearTimeout(play_timeouts[i]);
         }
-        $('#pause_button').hide();
-        $('#play_button').show();
-        $('#reset_button').prop('disabled', false);
-        $('#forward_button').prop('disabled', false);
-        $('#backward_button').prop('disabled', false);
+        hide('pause_button');
+        show('play_button');
+        byId('reset_button').disabled = false;
+        byId('forward_button').disabled = false;
+        byId('backward_button').disabled = false;
       });
 
-      $('#reset_button').click(function () {
+      byId('reset_button').addEventListener('click', function () {
         processed_step = 0;
         current_step = 0;
         clear_everything();
         draw(current_step);
       });
 
-      $('#forward_button').click(function () {
+      byId('forward_button').addEventListener('click', function () {
         if (processed_step + 1 < code_steps.length) {
           current_step = current_step + 1;
           processed_step = processed_step + 1;
@@ -738,7 +731,7 @@
         draw(processed_step);
       });
 
-      $('#backward_button').click(function () {
+      byId('backward_button').addEventListener('click', function () {
         if (processed_step - 1 >= 0) {
           current_step = current_step - 1;
           processed_step = processed_step - 1;
